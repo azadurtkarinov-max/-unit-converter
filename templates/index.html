@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конвертер величин</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4fc;color:#172b4c;font:16px system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}main{width:min(100%,480px)}h1{text-align:center;margin-bottom:8px}p.sub,footer{text-align:center;color:#64748b}form{background:white;padding:28px;border-radius:20px;box-shadow:0 12px 40px #172b4c15}label{display:block;margin:12px 0 6px;font-weight:600}input,select,button{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}button{background:#3159b0;color:white;border:0;margin-top:20px;cursor:pointer}output,.error{display:block;margin-top:20px;padding:18px;border-radius:8px;background:#e8effb;text-align:center;font-weight:600}.error{background:#fee2e2;color:#991b1b}footer{margin-top:24px;font-size:13px}
+</style>
+</head>
+<body><main><h1>Unit Converter</h1><p class="sub">Универсальный конвертер величин</p>
+<form method="post">
+<label for="value">Введите значение</label><input id="value" name="value" type="text" inputmode="decimal" maxlength="64" value="{{ value }}" required placeholder="Например, 5">
+<label for="unit">Направление перевода</label><select id="unit" name="unit">{% for key, option in options.items() %}<option value="{{ key }}" {% if key == unit %}selected{% endif %}>{{ option[0] }}</option>{% endfor %}</select>
+<button type="submit">Конвертировать</button>
+{% if result %}<output> {{ result }} </output>{% endif %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+</form><footer></footer></main></body></html>
